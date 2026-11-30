@@ -1,6 +1,7 @@
 #ifndef DMX_H
 #define DMX_H
 
+
 #include <QObject>
 #include <QtNetwork/QUdpSocket>
 
