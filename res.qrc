@@ -8,5 +8,10 @@
         <file>res/gobo5.png</file>
         <file>res/gobo6.png</file>
         <file>res/gobo7.png</file>
+        <file>res/flash.png</file>
+        <file>res/Shake.jpg</file>
+        <file>res/obturateur.png</file>
+        <file>res/Texture_Bois.jpeg</file>
+        <file>res/LED_Rouge.webp</file>
     </qresource>
 </RCC>

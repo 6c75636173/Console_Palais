@@ -13,6 +13,87 @@ MainWindow::MainWindow(QWidget *parent)
     mDMX.init(IPArtNetGateway);
     mDMX.setBase(0);
     //QTimer::singleShot(600000, &app, SLOT(quit()));
+
+
+    ui->centralwidget->setStyleSheet(
+        "QWidget#centralwidget {"
+        "   border-image: url(:/img/res/Texture_Bois.jpeg) 0 0 0 0 stretch stretch;"
+        "}"
+        );
+
+    ui->Zone_HG->setStyleSheet(
+        "QFrame#Zone_HG {"
+        "   background-color: #2c2f33;"
+        "   border-radius: 10px;"
+        "   border: 2px solid #1a1c1e;"
+        "}"
+        );
+
+    ui->Zone_HD->setStyleSheet(
+        "QFrame#Zone_HD {"
+        "   background-color: #2c2f33;"
+        "   border-radius: 10px;"
+        "   border: 2px solid #1a1c1e;"
+        "}"
+        );
+
+    ui->Zone_Bas->setStyleSheet(
+        "QFrame#Zone_Bas {"
+        "   background-color: #2c2f33;"
+        "   border-radius: 10px;"
+        "   border: 2px solid #1a1c1e;"
+        "}"
+        );
+
+
+    /*ui->Affichage_Couleur->clear();
+
+    QString styleSliderDMX =
+        "QSlider::groove:vertical {"
+        "   background: #141517;"
+        "   width: 8px;"
+        "   border-radius: 4px;"
+        "   border: 1px solid #000000;"
+        "}"
+        "QSlider::handle:vertical {"
+        "   background-color: #7a7e85;"
+        "   border: 2px solid #1a1c1e;"
+        "   height: 26px;"
+        "   margin: 0 -10px;"
+        "   border-radius: 4px;"
+        "}"
+        "QSlider::handle:vertical:hover {"
+        "   background-color: #9ba0a8;"
+        "   border: 2px solid #00aaff;"
+        "}"
+        "QSlider::add-page:vertical {"
+        "   background: #007acc;"
+        "   border-radius: 4px;"
+        "}"
+        "QSlider::groove:horizontal {"
+        "   background: #141517;"
+        "   height: 8px;"
+        "   border-radius: 4px;"
+        "   border: 1px solid #000000;"
+        "}"
+        "QSlider::handle:horizontal {"
+        "   background-color: #7a7e85;"
+        "   border: 2px solid #1a1c1e;"
+        "   width: 26px;"
+        "   margin: -10px 0;"
+        "   border-radius: 4px;"
+        "}"
+        "QSlider::handle:horizontal:hover {"
+        "   background-color: #9ba0a8;"
+        "   border: 2px solid #00aaff;"
+        "}"
+        "QSlider::sub-page:horizontal {"
+        "   background: #007acc;"
+        "   border-radius: 4px;"
+        "}";
+
+    ui->Zone_HG->setStyleSheet(ui->Zone_HG->styleSheet() + styleSliderDMX);
+    ui->Zone_HD->setStyleSheet(ui->Zone_HD->styleSheet() + styleSliderDMX);*/
 }
 
 MainWindow::~MainWindow()

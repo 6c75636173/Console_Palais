@@ -23,7 +23,7 @@
    <bool>false</bool>
   </property>
   <widget class="QWidget" name="centralwidget">
-   <widget class="QFrame" name="frame">
+   <widget class="QFrame" name="Zone_HG">
     <property name="geometry">
      <rect>
       <x>10</x>
@@ -842,7 +842,7 @@
      </property>
     </widget>
    </widget>
-   <widget class="QFrame" name="frame_2">
+   <widget class="QFrame" name="Zone_HD">
     <property name="geometry">
      <rect>
       <x>10</x>
@@ -1635,7 +1635,7 @@
      </property>
     </widget>
    </widget>
-   <widget class="QFrame" name="frame_3">
+   <widget class="QFrame" name="Zone_Bas">
     <property name="geometry">
      <rect>
       <x>10</x>
