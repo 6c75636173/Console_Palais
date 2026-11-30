@@ -1,0 +1,12 @@
+<RCC>
+    <qresource prefix="/img">
+        <file>res/gobo0.png</file>
+        <file>res/gobo1.png</file>
+        <file>res/gobo2.png</file>
+        <file>res/gobo3.png</file>
+        <file>res/gobo4.png</file>
+        <file>res/gobo5.png</file>
+        <file>res/gobo6.png</file>
+        <file>res/gobo7.png</file>
+    </qresource>
+</RCC>
