@@ -14,6 +14,16 @@ MainWindow::MainWindow(QWidget *parent)
     mDMX.setBase(0);
     //QTimer::singleShot(600000, &app, SLOT(quit()));
 
+    ui->menubar->setNativeMenuBar(false);   // force le menu DANS la fenêtre
+
+    this->setStyleSheet(
+        "QMainWindow { background-color: rgb(119,118,123); }"
+        "QLabel { background: transparent; color: white; }"
+        "QMenuBar { background-color: #2c2f33; color: white; }"
+        "QMenuBar::item:selected { background-color: #007acc; }"
+        "QMenu { background-color: #2c2f33; color: white; }"
+        "QMenu::item:selected { background-color: #007acc; }"
+        );
 
     ui->centralwidget->setStyleSheet(
         "QWidget#centralwidget {"
