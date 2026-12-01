@@ -124,7 +124,8 @@ MainWindow::MainWindow(QWidget *parent)
         m_axisIndex[QString("axis%1").arg(i)] = i;
 
     m_input  = new InputManager(this);
-    m_device = new DeviceController(this);
+    m_device = new DeviceController(mDMX,this);
+    m_device->setChannels(4,5);
 
     connect(m_input, &InputManager::deviceConnected,    this, &MainWindow::onDeviceConnected);
     connect(m_input, &InputManager::deviceDisconnected, this, &MainWindow::onDeviceDisconnected);
@@ -926,15 +927,7 @@ void MainWindow::onButton(int /*id*/, const QString &button, bool pressed)
 {
     if (pressed) m_pressed.insert(button);
     else         m_pressed.remove(button);
-    //updateButtonsLabel();
 }
 
-/*void MainWindow::updateButtonsLabel()
-{
-    QStringList list = m_pressed.values();
-    list.sort();
-    //ui->labelButtons->setText("Boutons actifs : " +
-    //                          (list.isEmpty() ? QString("-") : list.join(", ")));
-}*/
 
 

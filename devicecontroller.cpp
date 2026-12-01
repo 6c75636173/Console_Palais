@@ -1,34 +1,71 @@
 #include "devicecontroller.h"
+#include "dmx.h"
+#include <QtGlobal>
 
-DeviceController::DeviceController(QObject *parent) : QObject(parent) {}
-
-void DeviceController::onAxis(int id, const QString &axis, float value)
+DeviceController::DeviceController(Dmx *dmx, QObject *parent)
+    : QObject(parent), m_dmx(dmx)
 {
-    Q_UNUSED(id);
-    m_axes[axis] = value;
+    connect(&m_timer, &QTimer::timeout, this, &DeviceController::tick);
+    m_timer.start(25);   // 40 mises à jour par seconde
+}
 
-    if (axis == "leftx" || axis == "lefty" || axis == "axis0" || axis == "axis1") {
-        const float x = m_axes.value("leftx", m_axes.value("axis0"));
-        const float y = m_axes.value("lefty", m_axes.value("axis1"));
-        sendToDevice(QString("MOVE %1 %2\n").arg(x, 0, 'f', 2).arg(y, 0, 'f', 2).toUtf8());
+void DeviceController::setChannels(int panChannel, int tiltChannel)
+{
+    m_panChannel  = panChannel;
+    m_tiltChannel = tiltChannel;
+}
+
+void DeviceController::onAxis(int /*id*/, const QString &axis, float value)
+{
+    // On ne fait que mémoriser l'inclinaison du stick, c'est tick() qui agit.
+    if (axis == "leftx" || axis == "axis0")
+        m_axisX = value;
+    else if (axis == "lefty" || axis == "axis1")
+        m_axisY = -value;   // inversion : stick vers le haut = valeur qui augmente
+}
+
+void DeviceController::tick()
+{
+    // Stick au repos : rien à faire, le gobo garde sa position
+    if (m_axisX == 0.0f && m_axisY == 0.0f)
+        return;
+
+    // Avance la position proportionnellement à l'inclinaison du stick
+    m_pan  = qBound(0.0f, m_pan  + m_axisX * m_speed, 255.0f);
+    m_tilt = qBound(0.0f, m_tilt + m_axisY * m_speed, 255.0f);
+
+    const int pan  = qRound(m_pan);
+    const int tilt = qRound(m_tilt);
+
+    // N'envoie que si l'entier a changé (évite de spammer le DMX)
+    if (pan != m_lastPan) {
+        m_lastPan = pan;
+        m_dmx->setValue(m_panChannel, pan);
+    }
+    if (tilt != m_lastTilt) {
+        m_lastTilt = tilt;
+        m_dmx->setValue(m_tiltChannel, tilt);
     }
 }
 
-void DeviceController::onButton(int id, const QString &button, bool pressed)
+void DeviceController::onButton(int /*id*/, const QString &button, bool pressed)
 {
-    Q_UNUSED(id);
-    if (button == "a" || button == "button0")
-        sendToDevice(pressed ? "ACTION_ON\n" : "ACTION_OFF\n");
+    // Exemple : bouton "a" = recentrer le gobo
+    if (button == "a" && pressed) {
+        m_pan = m_tilt = 127.0f;
+        m_dmx->setValue(m_panChannel, 127);
+        m_dmx->setValue(m_tiltChannel, 127);
+        m_lastPan = m_lastTilt = 127;
+        emit log("Gobo recentré");
+    }
 }
 
 void DeviceController::emergencyStop()
 {
-    m_axes.clear();
-    sendToDevice("STOP\n");
+    // En mode vitesse, "stop" = on fige le gobo là où il est
+    m_axisX = m_axisY = 0.0f;
+    emit log("STOP : mouvement arrêté");
 }
 
-void DeviceController::sendToDevice(const QByteArray &data)
-{
-    // TODO : remplacer par QSerialPort / QTcpSocket / etc.
-    emit log(QString("-> %1").arg(QString::fromUtf8(data).trimmed()));
-}
+
+//ajuster les m_dmx en cas de problème
