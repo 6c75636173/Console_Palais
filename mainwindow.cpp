@@ -56,7 +56,6 @@ MainWindow::MainWindow(QWidget *parent)
         );
 
 
-    /*ui->Affichage_Couleur->clear();
 
     QString styleSliderDMX =
         "QSlider::groove:vertical {"
@@ -103,7 +102,8 @@ MainWindow::MainWindow(QWidget *parent)
         "}";
 
     ui->Zone_HG->setStyleSheet(ui->Zone_HG->styleSheet() + styleSliderDMX);
-    ui->Zone_HD->setStyleSheet(ui->Zone_HD->styleSheet() + styleSliderDMX);*/
+    ui->Zone_HD->setStyleSheet(ui->Zone_HD->styleSheet() + styleSliderDMX);
+    ui->Zone_Bas->setStyleSheet(ui->Zone_Bas->styleSheet() + styleSliderDMX);
 }
 
 MainWindow::~MainWindow()
