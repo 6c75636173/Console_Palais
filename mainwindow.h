@@ -2,6 +2,8 @@
 #define MAINWINDOW_H
 
 #include <QMainWindow>
+#include <QSet>
+#include <QMap>
 #include "dmx.h"
 #include "presets.h"
 
@@ -9,70 +11,57 @@ QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
 QT_END_NAMESPACE
 
+class InputManager;
+class DeviceController;
+class QProgressBar;
+
 class MainWindow : public QMainWindow
 {
     Q_OBJECT
 
 public:
-    MainWindow(QWidget *parent = nullptr);
-    ~MainWindow();
+    explicit MainWindow(QWidget *parent = nullptr);
+    ~MainWindow() override;
 
 private slots:
 
+    void onDeviceConnected(int id, const QString &name, bool isGamepad);
+    void onDeviceDisconnected(int id);
+    void onAxis(int id, const QString &axis, float value);
+    void onButton(int id, const QString &button, bool pressed);
+
+
+
     void on_btnRond_clicked();
-
     void on_btnDonut_clicked();
-
     void on_btnCerclePoints_clicked();
-
     void on_btnBarre_clicked();
-
     void on_btnBen10_clicked();
-
     void on_btn4Points_clicked();
-
     void on_btnTriangle_clicked();
-
     void on_btnSpirale_clicked();
 
     void on_btnVioletUV_clicked();
-
     void on_btnViolet_clicked();
-
     void on_btnRose_clicked();
-
     void on_btnBleu_clicked();
-
     void on_btnVert_clicked();
-
     void on_btnOrange_clicked();
-
     void on_btnMandarine_clicked();
-
     void on_btnJaune_clicked();
-
     void on_btnBlanc_clicked();
-
     void on_btnMenthe_clicked();
 
     void on_btnOptOuvert_clicked();
-
     void on_btnOptFermer_clicked();
-
     void on_slideVStrob_sliderMoved(int position);
-
     void on_sliderPosOpt_sliderMoved(int position);
-
     void on_sliderVGS_sliderMoved(int position);
-
     void on_sliderVRMG_sliderMoved(int position);
-
     void on_sliderVRMD_sliderMoved(int position);
-
     void on_btnMouvArret_clicked();
 
     void on_sliderV_sliderMoved(int position);
-
     void on_sliderPosH_sliderMoved(int position);
 
     void on_actionAdresse_IP_triggered();
@@ -247,5 +236,13 @@ private:
     void setValG1(int canal, int valeur);
     void setValG2(int canal, int valeur);
     void setValBD(int canal, int valeur);
+
+
+    InputManager *m_input;
+    DeviceController *m_device;
+
+    QProgressBar *m_bars[6];
+    QMap<QString, int> m_axisIndex;   // nom d'axe SDL -> index de barre
+    QSet<QString> m_pressed;
 };
 #endif // MAINWINDOW_H

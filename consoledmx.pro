@@ -26,6 +26,22 @@ HEADERS += \
 FORMS += \
     mainwindow.ui
 
+# ---------- SDL2 ----------
+unix:!macx {
+    CONFIG += link_pkgconfig
+    PKGCONFIG += sdl2
+}
+
+win32 {
+    # À ADAPTER : dossier où vous avez extrait SDL2
+    # MinGW : C:/SDL2/x86_64-w64-mingw32   |   MSVC : C:/SDL2 (avec include/ et lib/x64/)
+    SDL2_DIR = C:/SDL2/x86_64-w64-mingw32
+
+    INCLUDEPATH += $$SDL2_DIR/include/SDL2 $$SDL2_DIR/include
+    LIBS += -L$$SDL2_DIR/lib -lSDL2
+}
+
+
 # Default rules for deployment.
 qnx: target.path = /tmp/$${TARGET}/bin
 else: unix:!android: target.path = /opt/$${TARGET}/bin

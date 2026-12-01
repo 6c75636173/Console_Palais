@@ -2,7 +2,8 @@
 #include "ui_mainwindow.h"
 #include <QInputDialog>
 #include <QDialog>
-
+#include "inputmanager.h"
+#include "devicecontroller.h"
 const char* IPArtNetGateway = "";
 
 MainWindow::MainWindow(QWidget *parent)
@@ -104,6 +105,40 @@ MainWindow::MainWindow(QWidget *parent)
     ui->Zone_HG->setStyleSheet(ui->Zone_HG->styleSheet() + styleSliderDMX);
     ui->Zone_HD->setStyleSheet(ui->Zone_HD->styleSheet() + styleSliderDMX);
     ui->Zone_Bas->setStyleSheet(ui->Zone_Bas->styleSheet() + styleSliderDMX);
+
+    //Mouv
+    //ui->plainTextLog->setMaximumBlockCount(500);
+
+    //m_bars[0] = ui->bar0; m_bars[1] = ui->bar1; m_bars[2] = ui->bar2;
+    //m_bars[3] = ui->bar3; m_bars[4] = ui->bar4; m_bars[5] = ui->bar5;
+
+    // Manette (noms SDL)
+    m_axisIndex["leftx"]        = 0;
+    m_axisIndex["lefty"]        = 1;
+    m_axisIndex["rightx"]       = 2;
+    m_axisIndex["righty"]       = 3;
+    m_axisIndex["lefttrigger"]  = 4;
+    m_axisIndex["righttrigger"] = 5;
+    // Joystick générique
+    for (int i = 0; i < 6; ++i)
+        m_axisIndex[QString("axis%1").arg(i)] = i;
+
+    m_input  = new InputManager(this);
+    m_device = new DeviceController(this);
+
+    connect(m_input, &InputManager::deviceConnected,    this, &MainWindow::onDeviceConnected);
+    connect(m_input, &InputManager::deviceDisconnected, this, &MainWindow::onDeviceDisconnected);
+    connect(m_input, &InputManager::axisChanged,        this, &MainWindow::onAxis);
+    connect(m_input, &InputManager::buttonChanged,      this, &MainWindow::onButton);
+
+    connect(m_input, &InputManager::axisChanged,   m_device, &DeviceController::onAxis);
+    connect(m_input, &InputManager::buttonChanged, m_device, &DeviceController::onButton);
+    //connect(m_device, &DeviceController::log, ui->plainTextLog, &QPlainTextEdit::appendPlainText);
+
+    //connect(ui->btnStop, &QPushButton::clicked, m_device, &DeviceController::emergencyStop);
+
+
+
 }
 
 MainWindow::~MainWindow()
@@ -860,3 +895,46 @@ void MainWindow::on_actionListe_3_triggered()
     connect(&dialog, &PresetListDialog::appliquerDemande, this, &MainWindow::appliquerBD);
     dialog.exec();
 }
+
+
+
+void MainWindow::onDeviceConnected(int id, const QString &name, bool isGamepad)
+{
+    ui->labelDevice->setText(QString("Périphérique : %1 (%2)")
+                                 .arg(name, isGamepad ? QString("manette") : QString("joystick")));
+    //ui->plainTextLog->appendPlainText(QString("Connecté [%1] %2").arg(id).arg(name));
+}
+
+void MainWindow::onDeviceDisconnected(int id)
+{
+    ui->labelDevice->setText("Aucun périphérique connecté");
+    //ui->plainTextLog->appendPlainText(QString("Déconnecté [%1]").arg(id));
+    m_pressed.clear();
+    //updateButtonsLabel();
+    //for (auto *b : m_bars) b->setValue(0);
+    //m_device->emergencyStop();   // sécurité : arrêt si la manette est débranchée
+}
+
+void MainWindow::onAxis(int /*id*/, const QString &axis, float value)
+{
+    const int idx = m_axisIndex.value(axis, -1);
+    if (idx >= 0);
+        //m_bars[idx]->setValue(qRound(value * 100.0f));
+}
+
+void MainWindow::onButton(int /*id*/, const QString &button, bool pressed)
+{
+    if (pressed) m_pressed.insert(button);
+    else         m_pressed.remove(button);
+    //updateButtonsLabel();
+}
+
+/*void MainWindow::updateButtonsLabel()
+{
+    QStringList list = m_pressed.values();
+    list.sort();
+    //ui->labelButtons->setText("Boutons actifs : " +
+    //                          (list.isEmpty() ? QString("-") : list.join(", ")));
+}*/
+
+
