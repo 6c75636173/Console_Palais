@@ -10,7 +10,7 @@ class DeviceController : public QObject
 {
     Q_OBJECT
 public:
-    explicit DeviceController(Dmx *dmx, QObject *parent = nullptr);
+    explicit DeviceController(Dmx &dmx, QObject *parent = nullptr);
 
     void setChannels(int panChannel, int tiltChannel);
     void setSpeed(float speed) { m_speed = speed; }   // valeurs DMX par tick à fond de stick
@@ -27,7 +27,7 @@ private slots:
     void tick();
 
 private:
-    Dmx *m_dmx;
+    Dmx &m_dmx;
     int m_panChannel  = 1;
     int m_tiltChannel = 2;
 

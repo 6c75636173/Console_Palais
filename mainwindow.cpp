@@ -106,6 +106,8 @@ MainWindow::MainWindow(QWidget *parent)
     ui->Zone_HD->setStyleSheet(ui->Zone_HD->styleSheet() + styleSliderDMX);
     ui->Zone_Bas->setStyleSheet(ui->Zone_Bas->styleSheet() + styleSliderDMX);
 
+
+    //
     //Mouv
     //ui->plainTextLog->setMaximumBlockCount(500);
 
@@ -138,8 +140,7 @@ MainWindow::MainWindow(QWidget *parent)
 
     //connect(ui->btnStop, &QPushButton::clicked, m_device, &DeviceController::emergencyStop);
 
-
-
+    //
 }
 
 MainWindow::~MainWindow()
@@ -898,7 +899,7 @@ void MainWindow::on_actionListe_3_triggered()
 }
 
 
-
+//
 void MainWindow::onDeviceConnected(int id, const QString &name, bool isGamepad)
 {
     ui->labelDevice->setText(QString("Périphérique : %1 (%2)")
@@ -928,6 +929,6 @@ void MainWindow::onButton(int /*id*/, const QString &button, bool pressed)
     if (pressed) m_pressed.insert(button);
     else         m_pressed.remove(button);
 }
-
+//
 
 
