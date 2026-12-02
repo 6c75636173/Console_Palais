@@ -230,7 +230,7 @@
       <number>168</number>
      </property>
      <property name="maximum">
-      <number>247</number>
+      <number>200</number>
      </property>
      <property name="orientation">
       <enum>Qt::Horizontal</enum>
@@ -745,7 +745,7 @@
       <number>88</number>
      </property>
      <property name="maximum">
-      <number>167</number>
+      <number>120</number>
      </property>
      <property name="orientation">
       <enum>Qt::Horizontal</enum>
@@ -944,7 +944,7 @@
       <number>88</number>
      </property>
      <property name="maximum">
-      <number>167</number>
+      <number>120</number>
      </property>
      <property name="orientation">
       <enum>Qt::Horizontal</enum>
@@ -1318,7 +1318,7 @@
       <number>168</number>
      </property>
      <property name="maximum">
-      <number>247</number>
+      <number>200</number>
      </property>
      <property name="orientation">
       <enum>Qt::Horizontal</enum>
