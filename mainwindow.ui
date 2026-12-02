@@ -245,8 +245,11 @@
        <height>141</height>
       </rect>
      </property>
+     <property name="minimum">
+      <number>85</number>
+     </property>
      <property name="maximum">
-      <number>270</number>
+      <number>170</number>
      </property>
      <property name="orientation">
       <enum>Qt::Vertical</enum>
@@ -1343,8 +1346,11 @@
        <height>141</height>
       </rect>
      </property>
+     <property name="minimum">
+      <number>85</number>
+     </property>
      <property name="maximum">
-      <number>270</number>
+      <number>170</number>
      </property>
      <property name="orientation">
       <enum>Qt::Vertical</enum>
