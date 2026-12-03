@@ -6,6 +6,7 @@
 #include <QMap>
 #include "dmx.h"
 #include "presets.h"
+#include "joystick.h"
 
 QT_BEGIN_NAMESPACE
 namespace Ui { class MainWindow; }
@@ -20,17 +21,10 @@ class MainWindow : public QMainWindow
     Q_OBJECT
 
 public:
-    explicit MainWindow(QWidget *parent = nullptr);
-    ~MainWindow() override;
+    MainWindow(QWidget *parent = nullptr);
+    ~MainWindow();
 
 private slots:
-
-    void onDeviceConnected(int id, const QString &name, bool isGamepad);
-    void onDeviceDisconnected(int id);
-    void onAxis(int id, const QString &axis, float value);
-    void onButton(int id, const QString &button, bool pressed);
-
-
 
     void on_btnRond_clicked();
     void on_btnDonut_clicked();
@@ -65,164 +59,110 @@ private slots:
     void on_sliderPosH_sliderMoved(int position);
 
     void on_actionAdresse_IP_triggered();
-
     void setBaseAdr(QString adr);
 
     void setChannelDepartGobo1(int channel);
-
     void on_actionCanal_de_d_part_Gobo_1_triggered();
 
     void on_btCiel_clicked();
 
     void on_sliderChangeMotif_valueChanged(int value);
-
     void on_sliderChangeColor_valueChanged(int value);
 
 
     void on_btnRond_2_clicked();
-
     void on_btnDonut_2_clicked();
-
     void on_btnCerclePoints_2_clicked();
-
     void on_btnBarre_2_clicked();
-
     void on_btnBen10_2_clicked();
-
     void on_btn4Points_2_clicked();
-
     void on_btnTriangle_2_clicked();
-
     void on_btnSpirale_2_clicked();
 
     void on_btnVioletUV_2_clicked();
-
     void on_btnViolet_2_clicked();
-
     void on_btnRose_2_clicked();
-
     void on_btnBleu_2_clicked();
-
     void on_btnVert_2_clicked();
-
     void on_btnOrange_2_clicked();
-
     void on_btnMandarine_2_clicked();
-
     void on_btnJaune_2_clicked();
-
     void on_btnBlanc_2_clicked();
-
     void on_btnMenthe_2_clicked();
 
     void on_btnOptOuvert_2_clicked();
-
     void on_btnOptFermer_2_clicked();
-
     void on_slideVStrob_2_sliderMoved(int position);
-
     void on_sliderPosOpt_2_sliderMoved(int position);
-
     void on_sliderVGS_2_sliderMoved(int position);
-
     void on_sliderVRMG_2_sliderMoved(int position);
-
     void on_sliderVRMD_2_sliderMoved(int position);
-
     void on_btnMouvArret_2_clicked();
 
     void on_sliderV_2_sliderMoved(int position);
-
     void on_sliderPosH_2_sliderMoved(int position);
 
     void setChannelDepartGobo2(int channel);
-
     void on_actionCanal_de_d_part_Gobo_2_triggered();
 
     void on_btCiel_2_clicked();
 
     void on_sliderChangeMotif_2_valueChanged(int value);
-
     void on_sliderChangeColor_2_valueChanged(int value);
 
     void setChannelDepartBD(int channel);
-
     void on_actionCanal_de_d_part_Boule_disco_triggered();
 
-
-
     void on_btnEteint_clicked();
-
     void on_btnCtrlSon_clicked();
-
     void on_btnAutoMode_clicked();
-
     void on_btnDMX_clicked();
 
     void on_sliderRouge_valueChanged(int value);
-
     void on_sliderVert_valueChanged(int value);
-
     void on_sliderBleu_valueChanged(int value);
 
     void on_btnStrobOff_clicked();
-
     void on_btnStrobAuto_clicked();
-
     void on_btnSCS_clicked();
 
     void on_btnFadeOff_clicked();
-
     void on_btnFadeAuto_clicked();
-
     void on_btnSCF_clicked();
 
     void on_btnNoRotation_clicked();
-
     void on_btnNoRotation_2_clicked();
 
     void on_horizontalSlider_valueChanged(int value);
-
     void on_sliderColorSelection_valueChanged(int value);
-
     void on_sliderColorChange1_valueChanged(int value);
-
     void on_sliderColorChange2_valueChanged(int value);
-
     void on_sliderColorChange3_valueChanged(int value);
-
     void on_sliderSCCC1_valueChanged(int value);
-
     void on_sliderSCCC2_valueChanged(int value);
-
     void on_sliderSCCC3_valueChanged(int value);
 
     void on_actionEnregistrer_nouveau_triggered();
-
     void on_btnReset_clicked();
-
     void on_btnReset_2_clicked();
 
     // presets
     void on_actionListe_triggered();
-
     void on_actionEnregistrer_nouveau_2_triggered();
-
     void on_actionListe_2_triggered();
-
     void on_actionEnregister_nouveau_triggered();
-
     void on_actionListe_3_triggered();
-
     void appliquerGobo1(const QVector<int> &valeurs);
-
     void appliquerGobo2(const QVector<int> &valeurs);
-
     void appliquerBD(const QVector<int> &valeurs);
+
+    //joystick
+    void updateAxis(int index, double value, bool initial);
 
 private:
     Ui::MainWindow *ui;
     Dmx mDMX;
+    Joystick js;
 
     int channelDepG1 = 0;
     int channelDepG2 = 0;
@@ -237,12 +177,7 @@ private:
     void setValG2(int canal, int valeur);
     void setValBD(int canal, int valeur);
 
-
-    InputManager *m_input;
-    DeviceController *m_device;
-
-    QProgressBar *m_bars[6];
-    QMap<QString, int> m_axisIndex;   // nom d'axe SDL -> index de barre
-    QSet<QString> m_pressed;
+    bool mJoystickGobo1 = 0;
+    bool mJoystickGobo2 = 0;
 };
 #endif // MAINWINDOW_H

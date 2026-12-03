@@ -2,8 +2,6 @@
 #include "ui_mainwindow.h"
 #include <QInputDialog>
 #include <QDialog>
-#include "inputmanager.h"
-#include "devicecontroller.h"
 const char* IPArtNetGateway = "";
 
 MainWindow::MainWindow(QWidget *parent)
@@ -13,7 +11,16 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     mDMX.init(IPArtNetGateway);
     mDMX.setBase(0);
-    //QTimer::singleShot(600000, &app, SLOT(quit()));
+
+    // Ouvre le joystick. Sans argument, c'est "/dev/input/js0" (premier joystick branché).
+    // Si ça échoue (joystick absent), open() renvoie false, mais ici le résultat n'est pas vérifié.
+    js.open();
+
+    // ★ BRANCHEMENT JOYSTICK -> SLIDER (1/2) ★
+    // Connexion signal/slot de Qt : chaque fois que le joystick détecte un
+    // mouvement d'axe, il émet le signal Joystick::axisChanged(...), et Qt appelle
+    // automatiquement la fonction MainWindow::updateAxis(...) ci-dessous.
+    connect(&js, &Joystick::axisChanged, this, &MainWindow::updateAxis);
 
     ui->menubar->setNativeMenuBar(false);   // force le menu DANS la fenêtre
 
@@ -106,41 +113,6 @@ MainWindow::MainWindow(QWidget *parent)
     ui->Zone_HD->setStyleSheet(ui->Zone_HD->styleSheet() + styleSliderDMX);
     ui->Zone_Bas->setStyleSheet(ui->Zone_Bas->styleSheet() + styleSliderDMX);
 
-
-    //
-    //Mouv
-    //ui->plainTextLog->setMaximumBlockCount(500);
-
-    //m_bars[0] = ui->bar0; m_bars[1] = ui->bar1; m_bars[2] = ui->bar2;
-    //m_bars[3] = ui->bar3; m_bars[4] = ui->bar4; m_bars[5] = ui->bar5;
-
-    // Manette (noms SDL)
-    m_axisIndex["leftx"]        = 0;
-    m_axisIndex["lefty"]        = 1;
-    m_axisIndex["rightx"]       = 2;
-    m_axisIndex["righty"]       = 3;
-    m_axisIndex["lefttrigger"]  = 4;
-    m_axisIndex["righttrigger"] = 5;
-    // Joystick générique
-    for (int i = 0; i < 6; ++i)
-        m_axisIndex[QString("axis%1").arg(i)] = i;
-
-    m_input  = new InputManager(this);
-    m_device = new DeviceController(mDMX,this);
-    m_device->setChannels(4,5);
-
-    connect(m_input, &InputManager::deviceConnected,    this, &MainWindow::onDeviceConnected);
-    connect(m_input, &InputManager::deviceDisconnected, this, &MainWindow::onDeviceDisconnected);
-    connect(m_input, &InputManager::axisChanged,        this, &MainWindow::onAxis);
-    connect(m_input, &InputManager::buttonChanged,      this, &MainWindow::onButton);
-
-    connect(m_input, &InputManager::axisChanged,   m_device, &DeviceController::onAxis);
-    connect(m_input, &InputManager::buttonChanged, m_device, &DeviceController::onButton);
-    //connect(m_device, &DeviceController::log, ui->plainTextLog, &QPlainTextEdit::appendPlainText);
-
-    //connect(ui->btnStop, &QPushButton::clicked, m_device, &DeviceController::emergencyStop);
-
-    //
 }
 
 MainWindow::~MainWindow()
@@ -899,36 +871,28 @@ void MainWindow::on_actionListe_3_triggered()
 }
 
 
-//
-void MainWindow::onDeviceConnected(int id, const QString &name, bool isGamepad)
-{
-    ui->labelDevice->setText(QString("Périphérique : %1 (%2)")
-                                 .arg(name, isGamepad ? QString("manette") : QString("joystick")));
-    //ui->plainTextLog->appendPlainText(QString("Connecté [%1] %2").arg(id).arg(name));
+// ★ BRANCHEMENT JOYSTICK -> SLIDER (2/2) : C'EST ICI QUE LE SLIDER BOUGE ★
+// Cette fonction est appelée à chaque mouvement d'un axe du joystick.
+//   index   : numéro de l'axe qui a bougé (0 = premier axe, 1 = deuxième...)
+//   value   : position de l'axe, entre -1.0 (butée d'un côté) et +1.0 (butée opposée)
+//   initial : true si c'est juste l'état de départ envoyé à l'ouverture (ici ignoré)
+void MainWindow::updateAxis(int index, double value, bool initial) {
+    // On ne s'intéresse qu'à l'axe 0 (souvent le manche en tangage ou en roulis selon le joystick).
+    // value*100 convertit [-1.0 ; 1.0] en [-100 ; 100], qui devient la position du slider.
+    // Remarque : pour que ça marche bien, le slider doit avoir minimum = -100 et maximum = 100
+    // dans Qt Designer (mainwindow.ui). Le double est converti en int automatiquement.
+    if (index==0){
+        ui->sliderPosH->setSliderPosition(value*100);
+    }
+    if (index==1){
+        ui->sliderV->setSliderPosition(value*100);
+    }
 }
 
-void MainWindow::onDeviceDisconnected(int id)
-{
-    ui->labelDevice->setText("Aucun périphérique connecté");
-    //ui->plainTextLog->appendPlainText(QString("Déconnecté [%1]").arg(id));
-    m_pressed.clear();
-    //updateButtonsLabel();
-    //for (auto *b : m_bars) b->setValue(0);
-    //m_device->emergencyStop();   // sécurité : arrêt si la manette est débranchée
-}
 
-void MainWindow::onAxis(int /*id*/, const QString &axis, float value)
-{
-    const int idx = m_axisIndex.value(axis, -1);
-    if (idx >= 0);
-        //m_bars[idx]->setValue(qRound(value * 100.0f));
-}
 
-void MainWindow::onButton(int /*id*/, const QString &button, bool pressed)
+void MainWindow::on_checkBoxJoystickG1_stateChanged(int arg1)
 {
-    if (pressed) m_pressed.insert(button);
-    else         m_pressed.remove(button);
+    mJoystickGobo1=arg1;
 }
-//
-
 
