@@ -159,6 +159,8 @@ private slots:
     //joystick
     void updateAxis(int index, double value, bool initial);
 
+    void on_checkBoxJoystickG1_stateChanged(int arg1);
+
 private:
     Ui::MainWindow *ui;
     Dmx mDMX;

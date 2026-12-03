@@ -881,18 +881,20 @@ void MainWindow::updateAxis(int index, double value, bool initial) {
     // value*100 convertit [-1.0 ; 1.0] en [-100 ; 100], qui devient la position du slider.
     // Remarque : pour que ça marche bien, le slider doit avoir minimum = -100 et maximum = 100
     // dans Qt Designer (mainwindow.ui). Le double est converti en int automatiquement.
-    if (index==0){
-        ui->sliderPosH->setSliderPosition(value*100);
-    }
-    if (index==1){
-        ui->sliderV->setSliderPosition(value*100);
+    if(mJoystickGobo1==1){
+        if (index==0){
+            ui->sliderPosH->setSliderPosition(value*100);
+        }
+        if (index==1){
+            ui->sliderV->setSliderPosition(value*100);
+        }
     }
 }
-
 
 
 void MainWindow::on_checkBoxJoystickG1_stateChanged(int arg1)
 {
     mJoystickGobo1=arg1;
 }
+
 
