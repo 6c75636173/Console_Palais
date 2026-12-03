@@ -2,6 +2,8 @@
 #include "ui_mainwindow.h"
 #include <QInputDialog>
 #include <QDialog>
+#include <cstdlib>
+
 const char* IPArtNetGateway = "";
 
 MainWindow::MainWindow(QWidget *parent)
@@ -881,22 +883,87 @@ void MainWindow::updateAxis(int index, double value, bool initial) {
     // value*100 convertit [-1.0 ; 1.0] en [-100 ; 100], qui devient la position du slider.
     // Remarque : pour que ça marche bien, le slider doit avoir minimum = -100 et maximum = 100
     // dans Qt Designer (mainwindow.ui). Le double est converti en int automatiquement.
-    if(mJoystickGobo1==1){
-        if (index==0){
-            ui->sliderPosH->setSliderPosition(value*100);
+    if((mJoystickGobo1==1 )&(mJoystickGobo2==1)){
+        int ecartCanaux=std::abs(channelDepG1-channelDepG2);
+        if(channelDepG1<channelDepG2){
+            if(mJoystickGobo1==1){
+                if (index==0){
+                    ui->sliderPosH->setSliderPosition(value*100);
+                    mDMX.setBase(channelDepG1);
+                    mDMX.setValue(4,value*100);
+                }
+                if (index==1){
+                    ui->sliderV->setSliderPosition(value*100);
+                    mDMX.setBase(channelDepG1);
+                    mDMX.setValue(5,value*100);
+                }
+            }
+            if(mJoystickGobo2==1){
+                if (index==0){
+                    ui->sliderPosH_2->setSliderPosition(value*100);
+                    mDMX.setBase(channelDepG1);
+                    mDMX.setValue(ecartCanaux+4,value*100);
+                }
+                if (index==1){
+                    ui->sliderV_2->setSliderPosition(value*100);
+                    mDMX.setBase(channelDepG1);
+                    mDMX.setValue(ecartCanaux+5,value*100);
+                }
+            }
+        }else{
+            if(mJoystickGobo1==1){
+                if (index==0){
+                    ui->sliderPosH->setSliderPosition(value*100);
+                    mDMX.setBase(channelDepG2);
+                    mDMX.setValue(ecartCanaux+4,value*100);
+                }
+                if (index==1){
+                    ui->sliderV->setSliderPosition(value*100);
+                    mDMX.setBase(channelDepG2);
+                    mDMX.setValue(ecartCanaux+5,value*100);
+                }
+            }
+            if(mJoystickGobo2==1){
+                if (index==0){
+                    ui->sliderPosH_2->setSliderPosition(value*100);
+                    mDMX.setBase(channelDepG2);
+                    mDMX.setValue(4,value*100);
+                }
+                if (index==1){
+                    ui->sliderV_2->setSliderPosition(value*100);
+                    mDMX.setBase(channelDepG2);
+                    mDMX.setValue(5,value*100);
+                }
+            }
         }
-        if (index==1){
-            ui->sliderV->setSliderPosition(value*100);
+    }else{
+        if(mJoystickGobo1==1){
+            if (index==0){
+                ui->sliderPosH->setSliderPosition(value*100);
+                mDMX.setBase(channelDepG1);
+                mDMX.setValue(4,value*100);
+            }
+            if (index==1){
+                ui->sliderV->setSliderPosition(value*100);
+                mDMX.setBase(channelDepG1);
+                mDMX.setValue(5,value*100);
+            }
+        }
+        if(mJoystickGobo2==1){
+            if (index==0){
+                ui->sliderPosH_2->setSliderPosition(value*100);
+                mDMX.setBase(channelDepG2);
+                mDMX.setValue(4,value*100);
+            }
+            if (index==1){
+                ui->sliderV_2->setSliderPosition(value*100);
+                mDMX.setBase(channelDepG2);
+                mDMX.setValue(5,value*100);
+            }
         }
     }
-    if(mJoystickGobo2==1){
-        if (index==0){
-            ui->sliderPosH_2->setSliderPosition(value*100);
-        }
-        if (index==1){
-            ui->sliderV_2->setSliderPosition(value*100);
-        }
-    }
+
+
 }
 
 //activer ou désactiver mouvement gobo par joystick
