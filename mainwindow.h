@@ -161,6 +161,8 @@ private slots:
 
     void on_checkBoxJoystickG1_stateChanged(int arg1);
 
+    void on_checkBoxJoystickG2_stateChanged(int arg1);
+
 private:
     Ui::MainWindow *ui;
     Dmx mDMX;

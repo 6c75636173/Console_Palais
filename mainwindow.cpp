@@ -889,12 +889,23 @@ void MainWindow::updateAxis(int index, double value, bool initial) {
             ui->sliderV->setSliderPosition(value*100);
         }
     }
+    if(mJoystickGobo2==1){
+        if (index==0){
+            ui->sliderPosH_2->setSliderPosition(value*100);
+        }
+        if (index==1){
+            ui->sliderV_2->setSliderPosition(value*100);
+        }
+    }
 }
 
-
+//activer ou désactiver mouvement gobo par joystick
 void MainWindow::on_checkBoxJoystickG1_stateChanged(int arg1)
 {
     mJoystickGobo1=arg1;
 }
-
+void MainWindow::on_checkBoxJoystickG2_stateChanged(int arg1)
+{
+    mJoystickGobo2=arg1;
+}
 
