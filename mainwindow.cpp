@@ -13,6 +13,7 @@ MainWindow::MainWindow(QWidget *parent)
     ui->setupUi(this);
     mDMX.init(IPArtNetGateway);
     mDMX.setBase(0);
+    setWindowTitle("Console DMX");
 
     // Ouvre le joystick. Sans argument, c'est "/dev/input/js0" (premier joystick branché).
     // Si ça échoue (joystick absent), open() renvoie false, mais ici le résultat n'est pas vérifié.
@@ -33,6 +34,7 @@ MainWindow::MainWindow(QWidget *parent)
         "QMenuBar::item:selected { background-color: #007acc; }"
         "QMenu { background-color: #2c2f33; color: white; }"
         "QMenu::item:selected { background-color: #007acc; }"
+        "QCheckBox { color: white; }"
         );
 
     ui->centralwidget->setStyleSheet(
