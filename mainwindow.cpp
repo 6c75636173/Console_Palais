@@ -15,6 +15,27 @@ MainWindow::MainWindow(QWidget *parent)
     mDMX.setBase(0);
     setWindowTitle("Console DMX");
 
+
+    mDMX.setBase(channelDepG1);
+    setValG1(0,250);
+    setValG1(1,0);
+    setValG1(2,130);
+    setValG1(3,0);
+    setValG1(4,270);
+    setValG1(5,127);
+    mDMX.sendFrame();
+
+
+    mDMX.setBase(channelDepG2);
+    setValG2(0,250);
+    setValG2(1,0);
+    setValG2(2,130);
+    setValG2(3,0);
+    setValG2(4,270);
+    setValG2(5,127);
+    mDMX.sendFrame();
+
+
     // Ouvre le joystick. Sans argument, c'est "/dev/input/js0" (premier joystick branché).
     // Si ça échoue (joystick absent), open() renvoie false, mais ici le résultat n'est pas vérifié.
     js.open();
@@ -363,6 +384,9 @@ void MainWindow::on_btCiel_clicked()
     setValG1(5,135);
     mDMX.sendFrame();
 }
+
+
+
 
 //fin gobo 1
 
@@ -890,77 +914,89 @@ void MainWindow::updateAxis(int index, double value, bool initial) {
         if(channelDepG1<channelDepG2){
             if(mJoystickGobo1==1){
                 if (index==0){
-                    ui->sliderPosH->setSliderPosition(value*100);
+                    int A=mValPosH +(value*270);
+                    ui->sliderPosH->setSliderPosition(A);
                     mDMX.setBase(channelDepG1);
-                    mDMX.setValue(4,value*100);
+                    mDMX.setValue(4,A);
                 }
                 if (index==1){
-                    ui->sliderV->setSliderPosition(value*100);
+                    int B=mValPosV+(value*42);
+                    ui->sliderV->setSliderPosition(B);
                     mDMX.setBase(channelDepG1);
-                    mDMX.setValue(5,value*100);
+                    mDMX.setValue(5,B);
                 }
             }
             if(mJoystickGobo2==1){
                 if (index==0){
-                    ui->sliderPosH_2->setSliderPosition(value*100);
+                    int A=mValPosH_2 +(value*270);
+                    ui->sliderPosH_2->setSliderPosition(A);
                     mDMX.setBase(channelDepG1);
-                    mDMX.setValue(ecartCanaux+4,value*100);
+                    mDMX.setValue(ecartCanaux+4,A);
                 }
                 if (index==1){
-                    ui->sliderV_2->setSliderPosition(value*100);
+                    int B=mValPosV_2+(value*42);
+                    ui->sliderV_2->setSliderPosition(B);
                     mDMX.setBase(channelDepG1);
-                    mDMX.setValue(ecartCanaux+5,value*100);
+                    mDMX.setValue(ecartCanaux+5,B);
                 }
             }
         }else{
             if(mJoystickGobo1==1){
                 if (index==0){
-                    ui->sliderPosH->setSliderPosition(value*100);
+                    int A=mValPosH+(value*270);
+                    ui->sliderPosH->setSliderPosition(A);
                     mDMX.setBase(channelDepG2);
-                    mDMX.setValue(ecartCanaux+4,value*100);
+                    mDMX.setValue(ecartCanaux+4,A);
                 }
                 if (index==1){
-                    ui->sliderV->setSliderPosition(value*100);
+                    int B=mValPosV+(value*42);
+                    ui->sliderV->setSliderPosition(B);
                     mDMX.setBase(channelDepG2);
-                    mDMX.setValue(ecartCanaux+5,value*100);
+                    mDMX.setValue(ecartCanaux+5,B);
                 }
             }
             if(mJoystickGobo2==1){
                 if (index==0){
-                    ui->sliderPosH_2->setSliderPosition(value*100);
+                    int A=mValPosH_2+(value*270);
+                    ui->sliderPosH_2->setSliderPosition(A);
                     mDMX.setBase(channelDepG2);
-                    mDMX.setValue(4,value*100);
+                    mDMX.setValue(4,A);
                 }
                 if (index==1){
-                    ui->sliderV_2->setSliderPosition(value*100);
+                    int B=mValPosV_2+(value*42);
+                    ui->sliderV_2->setSliderPosition(B);
                     mDMX.setBase(channelDepG2);
-                    mDMX.setValue(5,value*100);
+                    mDMX.setValue(5,B);
                 }
             }
         }
     }else{
         if(mJoystickGobo1==1){
             if (index==0){
-                ui->sliderPosH->setSliderPosition(value*100);
+                int A=mValPosH+(value*270);
+                ui->sliderPosH->setSliderPosition(A);
                 mDMX.setBase(channelDepG1);
-                mDMX.setValue(4,value*100);
+                mDMX.setValue(4,A);
             }
             if (index==1){
-                ui->sliderV->setSliderPosition(value*100);
+                int B=mValPosV+(value*42);
+                ui->sliderV->setSliderPosition(B);
                 mDMX.setBase(channelDepG1);
-                mDMX.setValue(5,value*100);
+                mDMX.setValue(5,B);
             }
         }
         if(mJoystickGobo2==1){
             if (index==0){
-                ui->sliderPosH_2->setSliderPosition(value*100);
+                int A=mValPosH_2+(value*270);
+                ui->sliderPosH_2->setSliderPosition(A);
                 mDMX.setBase(channelDepG2);
-                mDMX.setValue(4,value*100);
+                mDMX.setValue(4,A);
             }
             if (index==1){
-                ui->sliderV_2->setSliderPosition(value*100);
+                int B=mValPosV_2+(value*42);
+                ui->sliderV_2->setSliderPosition(B);
                 mDMX.setBase(channelDepG2);
-                mDMX.setValue(5,value*100);
+                mDMX.setValue(5,B);
             }
         }
     }
@@ -972,9 +1008,17 @@ void MainWindow::updateAxis(int index, double value, bool initial) {
 void MainWindow::on_checkBoxJoystickG1_stateChanged(int arg1)
 {
     mJoystickGobo1=arg1;
+    if(arg1==1){
+        mValPosH=270;
+        mValPosV=127;
+    }
 }
 void MainWindow::on_checkBoxJoystickG2_stateChanged(int arg1)
 {
     mJoystickGobo2=arg1;
+    if(arg1==1){
+        mValPosH_2=270;
+        mValPosV_2=127;
+    }
 }
 

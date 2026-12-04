@@ -183,5 +183,10 @@ private:
 
     bool mJoystickGobo1 = 0;
     bool mJoystickGobo2 = 0;
+
+    int mValPosH = 270;
+    int mValPosV = 127;
+    int mValPosH_2 = 270;
+    int mValPosV_2 = 127;
 };
 #endif // MAINWINDOW_H
