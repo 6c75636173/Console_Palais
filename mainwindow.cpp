@@ -4,7 +4,7 @@
 #include <QDialog>
 #include <cstdlib>
 
-const char* IPArtNetGateway = "";
+const char* IPArtNetGateway = "0.0.0.0";
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
@@ -1312,7 +1312,7 @@ void MainWindow::on_actionBleu_triggered()
         "   border-radius: 4px;"
         "}"
         "QSlider::handle:vertical:hover {"
-        "   background-color: #f0f0f0;"
+        "   background-color: rgb(15,19,135);"
         "   border: 2px solid #00aaff;"
         "}"
         "QSlider::add-page:vertical {"
@@ -1333,7 +1333,7 @@ void MainWindow::on_actionBleu_triggered()
         "   border-radius: 4px;"
         "}"
         "QSlider::handle:horizontal:hover {"
-        "   background-color: #f0f0f0;"
+        "   background-color: rgb(15,19,135);"
         "   border: 2px solid #00aaff;"
         "}"
         "QSlider::sub-page:horizontal {"
