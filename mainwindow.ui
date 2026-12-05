@@ -28,7 +28,7 @@
      <rect>
       <x>10</x>
       <y>20</y>
-      <width>1631</width>
+      <width>1601</width>
       <height>251</height>
      </rect>
     </property>
@@ -828,7 +828,7 @@
      <property name="geometry">
       <rect>
        <x>10</x>
-       <y>200</y>
+       <y>170</y>
        <width>161</width>
        <height>21</height>
       </rect>
@@ -843,7 +843,7 @@
      <rect>
       <x>10</x>
       <y>290</y>
-      <width>1621</width>
+      <width>1601</width>
       <height>251</height>
      </rect>
     </property>
@@ -1643,7 +1643,7 @@
      <property name="geometry">
       <rect>
        <x>10</x>
-       <y>200</y>
+       <y>180</y>
        <width>161</width>
        <height>21</height>
       </rect>
@@ -1658,7 +1658,7 @@
      <rect>
       <x>10</x>
       <y>560</y>
-      <width>1621</width>
+      <width>1601</width>
       <height>311</height>
      </rect>
     </property>
@@ -2417,8 +2417,6 @@
     <addaction name="actionClair"/>
     <addaction name="separator"/>
     <addaction name="actionBleu"/>
-    <addaction name="separator"/>
-    <addaction name="actionBariol"/>
    </widget>
    <addaction name="menuConfiguration"/>
    <addaction name="menuPresets"/>
