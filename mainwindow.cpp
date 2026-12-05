@@ -918,12 +918,14 @@ void MainWindow::updateAxis(int index, double value, bool initial) {
                     ui->sliderPosH->setSliderPosition(A);
                     mDMX.setBase(channelDepG1);
                     mDMX.setValue(4,A);
+                    mDMX.sendFrame();
                 }
                 if (index==1){
                     int B=mValPosV+(value*42);
                     ui->sliderV->setSliderPosition(B);
                     mDMX.setBase(channelDepG1);
                     mDMX.setValue(5,B);
+                    mDMX.sendFrame();
                 }
             }
             if(mJoystickGobo2==1){
@@ -932,12 +934,14 @@ void MainWindow::updateAxis(int index, double value, bool initial) {
                     ui->sliderPosH_2->setSliderPosition(A);
                     mDMX.setBase(channelDepG1);
                     mDMX.setValue(ecartCanaux+4,A);
+                    mDMX.sendFrame();
                 }
                 if (index==1){
                     int B=mValPosV_2+(value*42);
                     ui->sliderV_2->setSliderPosition(B);
                     mDMX.setBase(channelDepG1);
                     mDMX.setValue(ecartCanaux+5,B);
+                    mDMX.sendFrame();
                 }
             }
         }else{
@@ -947,12 +951,14 @@ void MainWindow::updateAxis(int index, double value, bool initial) {
                     ui->sliderPosH->setSliderPosition(A);
                     mDMX.setBase(channelDepG2);
                     mDMX.setValue(ecartCanaux+4,A);
+                    mDMX.sendFrame();
                 }
                 if (index==1){
                     int B=mValPosV+(value*42);
                     ui->sliderV->setSliderPosition(B);
                     mDMX.setBase(channelDepG2);
                     mDMX.setValue(ecartCanaux+5,B);
+                    mDMX.sendFrame();
                 }
             }
             if(mJoystickGobo2==1){
@@ -961,12 +967,14 @@ void MainWindow::updateAxis(int index, double value, bool initial) {
                     ui->sliderPosH_2->setSliderPosition(A);
                     mDMX.setBase(channelDepG2);
                     mDMX.setValue(4,A);
+                    mDMX.sendFrame();
                 }
                 if (index==1){
                     int B=mValPosV_2+(value*42);
                     ui->sliderV_2->setSliderPosition(B);
                     mDMX.setBase(channelDepG2);
                     mDMX.setValue(5,B);
+                    mDMX.sendFrame();
                 }
             }
         }
@@ -977,12 +985,14 @@ void MainWindow::updateAxis(int index, double value, bool initial) {
                 ui->sliderPosH->setSliderPosition(A);
                 mDMX.setBase(channelDepG1);
                 mDMX.setValue(4,A);
+                mDMX.sendFrame();
             }
             if (index==1){
                 int B=mValPosV+(value*42);
                 ui->sliderV->setSliderPosition(B);
                 mDMX.setBase(channelDepG1);
                 mDMX.setValue(5,B);
+                mDMX.sendFrame();
             }
         }
         if(mJoystickGobo2==1){
@@ -991,12 +1001,14 @@ void MainWindow::updateAxis(int index, double value, bool initial) {
                 ui->sliderPosH_2->setSliderPosition(A);
                 mDMX.setBase(channelDepG2);
                 mDMX.setValue(4,A);
+                mDMX.sendFrame();
             }
             if (index==1){
                 int B=mValPosV_2+(value*42);
                 ui->sliderV_2->setSliderPosition(B);
                 mDMX.setBase(channelDepG2);
                 mDMX.setValue(5,B);
+                mDMX.sendFrame();
             }
         }
     }
