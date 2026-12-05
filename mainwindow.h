@@ -163,6 +163,16 @@ private slots:
 
     void on_checkBoxJoystickG2_stateChanged(int arg1);
 
+    void on_actionGobos_brid_s_triggered();
+
+    void on_actionGobos_d_brid_s_triggered();
+
+    void on_actionBois_triggered();
+
+    void on_actionClair_triggered();
+
+    void on_actionBleu_triggered();
+
 private:
     Ui::MainWindow *ui;
     Dmx mDMX;
@@ -188,5 +198,16 @@ private:
     int mValPosV = 127;
     int mValPosH_2 = 270;
     int mValPosV_2 = 127;
+
+    //bridé
+    int mValMaxBrideV = 170;
+    int mValMinBrideV = 85;
+    //débridé
+    int mValMaxDebrideV = 255;
+    int mValMinDebrideV = 0;
+    //multiplicateur pour mouvement gobos
+    int mValMidV = 42; //mauvais non
+
+
 };
 #endif // MAINWINDOW_H

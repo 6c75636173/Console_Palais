@@ -35,6 +35,12 @@ MainWindow::MainWindow(QWidget *parent)
     setValG2(5,127);
     mDMX.sendFrame();
 
+    //mouvement vertical des gobos bridés dès le début
+    ui->sliderV->setMaximum(mValMaxBrideV);
+    ui->sliderV->setMinimum(mValMinBrideV);
+    ui->sliderV_2->setMaximum(mValMaxBrideV);
+    ui->sliderV_2->setMinimum(mValMinBrideV);
+
 
     // Ouvre le joystick. Sans argument, c'est "/dev/input/js0" (premier joystick branché).
     // Si ça échoue (joystick absent), open() renvoie false, mais ici le résultat n'est pas vérifié.
@@ -100,7 +106,7 @@ MainWindow::MainWindow(QWidget *parent)
         "QSlider::handle:vertical {"
         "   background-color: #7a7e85;"
         "   border: 2px solid #1a1c1e;"
-        "   height: 26px;"
+        "   height: 16px;"
         "   margin: 0 -10px;"
         "   border-radius: 4px;"
         "}"
@@ -121,7 +127,7 @@ MainWindow::MainWindow(QWidget *parent)
         "QSlider::handle:horizontal {"
         "   background-color: #7a7e85;"
         "   border: 2px solid #1a1c1e;"
-        "   width: 26px;"
+        "   width: 16px;"
         "   margin: -10px 0;"
         "   border-radius: 4px;"
         "}"
@@ -921,7 +927,7 @@ void MainWindow::updateAxis(int index, double value, bool initial) {
                     mDMX.sendFrame();
                 }
                 if (index==1){
-                    int B=mValPosV+(value*42);
+                    int B=mValPosV+(value*mValMidV);
                     ui->sliderV->setSliderPosition(B);
                     mDMX.setBase(channelDepG1);
                     mDMX.setValue(5,B);
@@ -937,7 +943,7 @@ void MainWindow::updateAxis(int index, double value, bool initial) {
                     mDMX.sendFrame();
                 }
                 if (index==1){
-                    int B=mValPosV_2+(value*42);
+                    int B=mValPosV_2+(value*mValMidV);
                     ui->sliderV_2->setSliderPosition(B);
                     mDMX.setBase(channelDepG1);
                     mDMX.setValue(ecartCanaux+5,B);
@@ -954,7 +960,7 @@ void MainWindow::updateAxis(int index, double value, bool initial) {
                     mDMX.sendFrame();
                 }
                 if (index==1){
-                    int B=mValPosV+(value*42);
+                    int B=mValPosV+(value*mValMidV);
                     ui->sliderV->setSliderPosition(B);
                     mDMX.setBase(channelDepG2);
                     mDMX.setValue(ecartCanaux+5,B);
@@ -970,7 +976,7 @@ void MainWindow::updateAxis(int index, double value, bool initial) {
                     mDMX.sendFrame();
                 }
                 if (index==1){
-                    int B=mValPosV_2+(value*42);
+                    int B=mValPosV_2+(value*mValMidV);
                     ui->sliderV_2->setSliderPosition(B);
                     mDMX.setBase(channelDepG2);
                     mDMX.setValue(5,B);
@@ -988,7 +994,7 @@ void MainWindow::updateAxis(int index, double value, bool initial) {
                 mDMX.sendFrame();
             }
             if (index==1){
-                int B=mValPosV+(value*42);
+                int B=mValPosV+(value*mValMidV);
                 ui->sliderV->setSliderPosition(B);
                 mDMX.setBase(channelDepG1);
                 mDMX.setValue(5,B);
@@ -1004,7 +1010,7 @@ void MainWindow::updateAxis(int index, double value, bool initial) {
                 mDMX.sendFrame();
             }
             if (index==1){
-                int B=mValPosV_2+(value*42);
+                int B=mValPosV_2+(value*mValMidV);
                 ui->sliderV_2->setSliderPosition(B);
                 mDMX.setBase(channelDepG2);
                 mDMX.setValue(5,B);
@@ -1032,5 +1038,311 @@ void MainWindow::on_checkBoxJoystickG2_stateChanged(int arg1)
         mValPosH_2=270;
         mValPosV_2=127;
     }
+}
+
+
+void MainWindow::on_actionGobos_brid_s_triggered()
+{
+    ui->sliderV->setMaximum(mValMaxBrideV);
+    ui->sliderV->setMinimum(mValMinBrideV);
+    ui->sliderV_2->setMinimum(mValMinBrideV);
+    ui->sliderV_2->setMaximum(mValMaxBrideV);
+    mValMidV = 42;
+}
+
+
+void MainWindow::on_actionGobos_d_brid_s_triggered()
+{
+    ui->sliderV->setMaximum(mValMaxDebrideV);
+    ui->sliderV->setMinimum(mValMinDebrideV);
+    ui->sliderV_2->setMinimum(mValMinDebrideV);
+    ui->sliderV_2->setMaximum(mValMaxDebrideV);
+    mValMidV = 127;
+}
+
+//gestion des thêmes
+void MainWindow::on_actionBois_triggered()
+{
+    ui->menubar->setNativeMenuBar(false);   // force le menu DANS la fenêtre
+
+    this->setStyleSheet(
+        "QMainWindow { background-color: rgb(119,118,123); }"
+        "QLabel { background: transparent; color: white; }"
+        "QMenuBar { background-color: #2c2f33; color: white; }"
+        "QMenuBar::item:selected { background-color: #007acc; }"
+        "QMenu { background-color: #2c2f33; color: white; }"
+        "QMenu::item:selected { background-color: #007acc; }"
+        "QCheckBox { color: white; }"
+        );
+
+    ui->centralwidget->setStyleSheet(
+        "QWidget#centralwidget {"
+        "   border-image: url(:/img/res/Texture_Bois.jpeg) 0 0 0 0 stretch stretch;"
+        "}"
+        );
+
+    ui->Zone_HG->setStyleSheet(
+        "QFrame#Zone_HG {"
+        "   background-color: #2c2f33;"
+        "   border-radius: 10px;"
+        "   border: 2px solid #1a1c1e;"
+        "}"
+        );
+
+    ui->Zone_HD->setStyleSheet(
+        "QFrame#Zone_HD {"
+        "   background-color: #2c2f33;"
+        "   border-radius: 10px;"
+        "   border: 2px solid #1a1c1e;"
+        "}"
+        );
+
+    ui->Zone_Bas->setStyleSheet(
+        "QFrame#Zone_Bas {"
+        "   background-color: #2c2f33;"
+        "   border-radius: 10px;"
+        "   border: 2px solid #1a1c1e;"
+        "}"
+        );
+
+
+
+    QString styleSliderDMX =
+        "QSlider::groove:vertical {"
+        "   background: #141517;"
+        "   width: 8px;"
+        "   border-radius: 4px;"
+        "   border: 1px solid #000000;"
+        "}"
+        "QSlider::handle:vertical {"
+        "   background-color: #7a7e85;"
+        "   border: 2px solid #1a1c1e;"
+        "   height: 16px;"
+        "   margin: 0 -10px;"
+        "   border-radius: 4px;"
+        "}"
+        "QSlider::handle:vertical:hover {"
+        "   background-color: #9ba0a8;"
+        "   border: 2px solid #00aaff;"
+        "}"
+        "QSlider::add-page:vertical {"
+        "   background: #007acc;"
+        "   border-radius: 4px;"
+        "}"
+        "QSlider::groove:horizontal {"
+        "   background: #141517;"
+        "   height: 8px;"
+        "   border-radius: 4px;"
+        "   border: 1px solid #000000;"
+        "}"
+        "QSlider::handle:horizontal {"
+        "   background-color: #7a7e85;"
+        "   border: 2px solid #1a1c1e;"
+        "   width: 16px;"
+        "   margin: -10px 0;"
+        "   border-radius: 4px;"
+        "}"
+        "QSlider::handle:horizontal:hover {"
+        "   background-color: #9ba0a8;"
+        "   border: 2px solid #00aaff;"
+        "}"
+        "QSlider::sub-page:horizontal {"
+        "   background: #007acc;"
+        "   border-radius: 4px;"
+        "}";
+
+    ui->Zone_HG->setStyleSheet(ui->Zone_HG->styleSheet() + styleSliderDMX);
+    ui->Zone_HD->setStyleSheet(ui->Zone_HD->styleSheet() + styleSliderDMX);
+    ui->Zone_Bas->setStyleSheet(ui->Zone_Bas->styleSheet() + styleSliderDMX);
+}
+
+
+void MainWindow::on_actionClair_triggered()
+{
+    ui->menubar->setNativeMenuBar(false);   // force le menu DANS la fenêtre
+
+    this->setStyleSheet(
+        "QMainWindow { background-color: rgb(247,247,247); }"
+        "QLabel { background: transparent; color: rgb(18,18,18); }"
+        "QMenuBar { background-color: #dedee3; color: rgb(18,18,18); }"
+        "QMenuBar::item:selected { background-color: #007acc; }"
+        "QMenu { background-color: #E3E3E3; color: rgb(18,18,18); }"
+        "QMenu::item:selected { background-color: #007acc; }"
+        "QCheckBox { color: rgb(18,18,18); }"
+        );
+
+    ui->centralwidget->setStyleSheet(
+        "QWidget#centralwidget {"
+
+        "}"
+        );
+
+    ui->Zone_HG->setStyleSheet(
+        "QFrame#Zone_HG {"
+        "   background-color: #E3E3E3;"
+        "   border-radius: 10px;"
+        "   border: 2px solid #1a1c1e;"
+        "}"
+        );
+
+    ui->Zone_HD->setStyleSheet(
+        "QFrame#Zone_HD {"
+        "   background-color: #E3E3E3;"
+        "   border-radius: 10px;"
+        "   border: 2px solid #1a1c1e;"
+        "}"
+        );
+
+    ui->Zone_Bas->setStyleSheet(
+        "QFrame#Zone_Bas {"
+        "   background-color: #E3E3E3;"
+        "   border-radius: 10px;"
+        "   border: 2px solid #1a1c1e;"
+        "}"
+        );
+
+
+
+    QString styleSliderDMX =
+        "QSlider::groove:vertical {"
+        "   background: rgb(247,247,247);"
+        "   width: 8px;"
+        "   border-radius: 4px;"
+        "   border: 1px solid rgb(247,247,247);"
+        "}"
+        "QSlider::handle:vertical {"
+        "   background-color: #f0f0f0;"
+        "   border: 2px solid #1a1c1e;"
+        "   height: 16px;"
+        "   margin: 0 -10px;"
+        "   border-radius: 4px;"
+        "}"
+        "QSlider::handle:vertical:hover {"
+        "   background-color: #f0f0f0;"
+        "   border: 2px solid #00aaff;"
+        "}"
+        "QSlider::add-page:vertical {"
+        "   background: #007acc;"
+        "   border-radius: 4px;"
+        "}"
+        "QSlider::groove:horizontal {"
+        "   background: rgb(247,247,247);"
+        "   height: 8px;"
+        "   border-radius: 4px;"
+        "   border: 1px solid rgb(247,247,247);"
+        "}"
+        "QSlider::handle:horizontal {"
+        "   background-color: #f0f0f0;"
+        "   border: 2px solid #1a1c1e;"
+        "   width: 16px;"
+        "   margin: -10px 0;"
+        "   border-radius: 4px;"
+        "}"
+        "QSlider::handle:horizontal:hover {"
+        "   background-color: #f0f0f0;"
+        "   border: 2px solid #00aaff;"
+        "}"
+        "QSlider::sub-page:horizontal {"
+        "   background: #007acc;"
+        "   border-radius: 4px;"
+        "}";
+
+    ui->Zone_HG->setStyleSheet(ui->Zone_HG->styleSheet() + styleSliderDMX);
+    ui->Zone_HD->setStyleSheet(ui->Zone_HD->styleSheet() + styleSliderDMX);
+    ui->Zone_Bas->setStyleSheet(ui->Zone_Bas->styleSheet() + styleSliderDMX);
+}
+
+
+void MainWindow::on_actionBleu_triggered()
+{
+    ui->menubar->setNativeMenuBar(false);   // force le menu DANS la fenêtre
+
+    this->setStyleSheet(
+        "QMainWindow { background-color: rgb(15,19,135); }"
+        "QLabel { background: transparent; color: white; }"
+        "QMenuBar { background-color: #3550de; color: white; }"
+        "QMenuBar::item:selected { background-color: #000b40; }"
+        "QMenu { background-color: #3550de; color: white; }"
+        "QMenu::item:selected { background-color: #000b40; }"
+        "QCheckBox { color: white; }"
+        );
+
+    ui->centralwidget->setStyleSheet(
+        "QWidget#centralwidget {"
+
+        "}"
+        );
+
+    ui->Zone_HG->setStyleSheet(
+        "QFrame#Zone_HG {"
+        "   background-color: #3550de;"
+        "   border-radius: 10px;"
+        "   border: 2px solid #1a1c1e;"
+        "}"
+        );
+
+    ui->Zone_HD->setStyleSheet(
+        "QFrame#Zone_HD {"
+        "   background-color: #3550de;"
+        "   border-radius: 10px;"
+        "   border: 2px solid #1a1c1e;"
+        "}"
+        );
+
+    ui->Zone_Bas->setStyleSheet(
+        "QFrame#Zone_Bas {"
+        "   background-color: #3550de;"
+        "   border-radius: 10px;"
+        "   border: 2px solid #1a1c1e;"
+        "}"
+        );
+
+    QString styleSliderDMX =
+        "QSlider::groove:vertical {"
+        "   background: rgb(247,247,247);"
+        "   width: 8px;"
+        "   border-radius: 4px;"
+        "   border: 1px solid rgb(247,247,247);"
+        "}"
+        "QSlider::handle:vertical {"
+        "   background-color: #f0f0f0;"
+        "   border: 2px solid #1a1c1e;"
+        "   height: 16px;"
+        "   margin: 0 -10px;"
+        "   border-radius: 4px;"
+        "}"
+        "QSlider::handle:vertical:hover {"
+        "   background-color: #f0f0f0;"
+        "   border: 2px solid #00aaff;"
+        "}"
+        "QSlider::add-page:vertical {"
+        "   background: #ababab;"
+        "   border-radius: 4px;"
+        "}"
+        "QSlider::groove:horizontal {"
+        "   background: rgb(247,247,247);"
+        "   height: 8px;"
+        "   border-radius: 4px;"
+        "   border: 1px solid rgb(247,247,247);"
+        "}"
+        "QSlider::handle:horizontal {"
+        "   background-color: #f0f0f0;"
+        "   border: 2px solid #1a1c1e;"
+        "   width: 16px;"
+        "   margin: -10px 0;"
+        "   border-radius: 4px;"
+        "}"
+        "QSlider::handle:horizontal:hover {"
+        "   background-color: #f0f0f0;"
+        "   border: 2px solid #00aaff;"
+        "}"
+        "QSlider::sub-page:horizontal {"
+        "   background: #ababab;"
+        "   border-radius: 4px;"
+        "}";
+
+    ui->Zone_HG->setStyleSheet(ui->Zone_HG->styleSheet() + styleSliderDMX);
+    ui->Zone_HD->setStyleSheet(ui->Zone_HD->styleSheet() + styleSliderDMX);
+    ui->Zone_Bas->setStyleSheet(ui->Zone_Bas->styleSheet() + styleSliderDMX);
 }
 
